@@ -1,0 +1,1 @@
+GRANT UPDATE (location_hidden) ON public.members TO authenticated;

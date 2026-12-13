@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers settings for Apex Chat Date.
+  // The build (nitro) merges this into .output/server/wrangler.json.
+  "name": "apex-chat-date",
+  // Only serve the site at apexchatdate.com (no public *.workers.dev test links).
+  "workers_dev": false,
+  "preview_urls": false,
+  // Keep secrets/variables added in the Cloudflare dashboard (e.g. SUPABASE_SERVICE_ROLE_KEY) on every deploy.
+  "keep_vars": true,
+  // Public (non-secret) settings the server code reads at runtime.
+  // These are the same public values as in .env. Secret keys go in Cloudflare > Settings > Variables and Secrets, never here.
+  "vars": {
+    "SUPABASE_URL": "https://YOUR-PROJECT.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_YOUR_KEY"
+  }
+}

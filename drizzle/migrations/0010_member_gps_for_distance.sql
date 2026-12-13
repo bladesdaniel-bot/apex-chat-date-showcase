@@ -1,0 +1,2 @@
+ALTER TABLE public.member_private ADD COLUMN IF NOT EXISTS gps_lat double precision, ADD COLUMN IF NOT EXISTS gps_lon double precision, ADD COLUMN IF NOT EXISTS gps_at timestamptz;
+COMMENT ON COLUMN public.member_private.gps_lat IS 'Latest device GPS, written only by the server; used to compute rounded member distance. Never returned to other members.';

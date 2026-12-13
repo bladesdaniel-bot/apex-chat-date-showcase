@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX IF NOT EXISTS chats_one_active_per_pair ON public.chats (LEAST(member_a, member_b), GREATEST(member_a, member_b)) WHERE ended_at IS NULL;

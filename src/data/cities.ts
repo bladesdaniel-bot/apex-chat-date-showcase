@@ -1,0 +1,77 @@
+// Cities per state. A trailing * marks a major city.
+const RAW: Record<string, string> = {
+  AL: "Birmingham*,Huntsville*,Montgomery*,Mobile*,Tuscaloosa,Auburn,Dothan,Florence",
+  AK: "Anchorage*,Fairbanks,Juneau,Wasilla,Sitka,Kenai",
+  AZ: "Phoenix*,Tucson*,Mesa*,Scottsdale*,Flagstaff,Yuma,Prescott,Lake Havasu City,Sedona",
+  AR: "Little Rock*,Fayetteville*,Fort Smith,Jonesboro,Bentonville,Hot Springs,Conway",
+  CA: "Los Angeles*,San Diego*,San Jose*,San Francisco*,Sacramento*,Fresno*,Oakland*,Long Beach*,Bakersfield*,Santa Barbara,Redding,Eureka,Palm Springs,South Lake Tahoe,Chico",
+  CO: "Denver*,Colorado Springs*,Aurora*,Fort Collins*,Boulder,Pueblo,Grand Junction,Durango,Steamboat Springs",
+  CT: "Hartford*,New Haven*,Bridgeport*,Stamford*,Waterbury,Norwich,Mystic",
+  DE: "Wilmington*,Dover,Newark,Rehoboth Beach,Lewes",
+  DC: "Washington*",
+  FL: "Miami*,Orlando*,Tampa*,Jacksonville*,Fort Lauderdale*,St. Petersburg*,Tallahassee*,Pensacola,Gainesville,Key West,Naples,Sarasota,Daytona Beach",
+  GA: "Atlanta*,Savannah*,Augusta*,Columbus*,Macon,Athens,Valdosta,Dahlonega",
+  HI: "Honolulu*,Hilo,Kailua,Kahului,Lihue,Kona",
+  ID: "Boise*,Meridian*,Nampa,Idaho Falls,Pocatello,Coeur d'Alene,Twin Falls,Sandpoint",
+  IL: "Chicago*,Aurora*,Naperville*,Rockford*,Springfield*,Peoria,Champaign,Galena,Carbondale",
+  IN: "Indianapolis*,Fort Wayne*,Evansville*,South Bend*,Bloomington,Lafayette,Muncie,Terre Haute",
+  IA: "Des Moines*,Cedar Rapids*,Davenport*,Iowa City,Sioux City,Dubuque,Ames,Waterloo",
+  KS: "Wichita*,Overland Park*,Kansas City*,Topeka*,Lawrence,Manhattan,Salina,Dodge City",
+  KY: "Louisville*,Lexington*,Bowling Green,Owensboro,Covington,Paducah,Frankfort",
+  LA: "New Orleans*,Baton Rouge*,Shreveport*,Lafayette*,Lake Charles,Monroe,Houma",
+  ME: "Portland*,Bangor,Lewiston,Augusta,Bar Harbor,Kennebunkport",
+  MD: "Baltimore*,Annapolis,Frederick,Rockville,Ocean City,Hagerstown,Salisbury",
+  MA: "Boston*,Worcester*,Springfield*,Cambridge*,Lowell,Plymouth,Salem,Provincetown,Nantucket",
+  MI: "Detroit*,Grand Rapids*,Lansing*,Ann Arbor*,Kalamazoo,Traverse City,Marquette,Flint,Mackinaw City",
+  MN: "Minneapolis*,St. Paul*,Rochester*,Duluth*,Bloomington,St. Cloud,Mankato,Brainerd",
+  MS: "Jackson*,Gulfport*,Biloxi,Hattiesburg,Tupelo,Oxford,Starkville",
+  MO: "Kansas City*,St. Louis*,Springfield*,Columbia*,Branson,Joplin,Cape Girardeau,Lake Ozark",
+  MT: "Billings*,Missoula*,Bozeman,Great Falls,Helena,Kalispell,Whitefish,Butte",
+  NE: "Omaha*,Lincoln*,Grand Island,Kearney,Norfolk,North Platte,Scottsbluff",
+  NV: "Las Vegas*,Henderson*,Reno*,Sparks,Carson City,Elko,Fallon,Winnemucca,Minden",
+  NH: "Manchester*,Nashua*,Concord,Portsmouth,Dover,Keene,North Conway",
+  NJ: "Newark*,Jersey City*,Paterson*,Trenton*,Atlantic City,Princeton,Cape May,Hoboken,Asbury Park",
+  NM: "Albuquerque*,Las Cruces*,Santa Fe*,Rio Rancho,Roswell,Farmington,Taos",
+  NY: "New York City*,Buffalo*,Rochester*,Albany*,Syracuse*,Ithaca,Saratoga Springs,Lake Placid,Montauk,Binghamton",
+  NC: "Charlotte*,Raleigh*,Greensboro*,Durham*,Asheville,Wilmington,Boone,Outer Banks,Fayetteville",
+  ND: "Fargo*,Bismarck,Grand Forks,Minot,Williston,Dickinson",
+  OH: "Columbus*,Cleveland*,Cincinnati*,Toledo*,Akron*,Dayton*,Sandusky,Athens,Youngstown",
+  OK: "Oklahoma City*,Tulsa*,Norman*,Broken Arrow,Stillwater,Lawton,Enid",
+  OR: "Portland*,Eugene*,Salem*,Bend,Medford,Corvallis,Astoria,Hood River",
+  PA: "Philadelphia*,Pittsburgh*,Allentown*,Harrisburg*,Erie,Lancaster,State College,Scranton,Gettysburg",
+  PR: "San Juan*,Bayamón*,Ponce*,Mayagüez,Carolina,Caguas,Arecibo,Rincón",
+  RI: "Providence*,Warwick,Cranston,Newport,Westerly,Narragansett",
+  SC: "Charleston*,Columbia*,Greenville*,Myrtle Beach*,Rock Hill,Spartanburg,Hilton Head Island,Beaufort",
+  SD: "Sioux Falls*,Rapid City*,Aberdeen,Brookings,Pierre,Spearfish,Deadwood",
+  TN: "Nashville*,Memphis*,Knoxville*,Chattanooga*,Clarksville,Murfreesboro,Gatlinburg,Johnson City",
+  TX: "Houston*,San Antonio*,Dallas*,Austin*,Fort Worth*,El Paso*,Corpus Christi*,Lubbock,Amarillo,Galveston,Waco,South Padre Island,Marfa",
+  UT: "Salt Lake City*,Provo*,Ogden*,St. George,Park City,Logan,Moab,Cedar City",
+  VT: "Burlington*,Montpelier,Rutland,Stowe,Brattleboro,Bennington",
+  VA: "Virginia Beach*,Richmond*,Norfolk*,Arlington*,Alexandria,Charlottesville,Roanoke,Williamsburg,Blacksburg",
+  WA: "Seattle*,Spokane*,Tacoma*,Vancouver*,Bellingham,Olympia,Yakima,Walla Walla,Leavenworth",
+  WV: "Charleston*,Huntington,Morgantown,Parkersburg,Wheeling,Beckley,Harpers Ferry",
+  WI: "Milwaukee*,Madison*,Green Bay*,Kenosha,Eau Claire,La Crosse,Wisconsin Dells,Door County",
+  WY: "Cheyenne*,Casper,Laramie,Jackson,Sheridan,Cody,Rock Springs",
+};
+
+export const STATE_NAMES: Record<string, string> = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut",
+  DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois",
+  IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
+  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana",
+  NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
+  NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania",
+  PR: "Puerto Rico", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas",
+  UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+};
+
+export type City = { name: string; major: boolean };
+
+export const CITIES_BY_STATE: Record<string, City[]> = Object.fromEntries(
+  Object.entries(RAW).map(([st, list]) => [
+    st,
+    list.split(",").map((c) => ({ name: c.replace("*", "").trim(), major: c.endsWith("*") })),
+  ]),
+);
+
+export const AGE_GROUPS = ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"] as const;

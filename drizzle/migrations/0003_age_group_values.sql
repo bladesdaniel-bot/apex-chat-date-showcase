@@ -1,0 +1,2 @@
+ALTER TYPE public.age_group ADD VALUE IF NOT EXISTS '55-64';
+ALTER TYPE public.age_group ADD VALUE IF NOT EXISTS '65+';

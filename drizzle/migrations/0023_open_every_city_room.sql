@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.rooms IS 'Chat rooms; every listed city has all six age-group rooms.';

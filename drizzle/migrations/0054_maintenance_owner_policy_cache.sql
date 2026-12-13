@@ -1,0 +1,1 @@
+ALTER POLICY "Owner changes maintenance status" ON public.maintenance_settings USING ((select public.has_staff_role((select auth.uid()), 'owner'::public.staff_role))) WITH CHECK ((select public.has_staff_role((select auth.uid()), 'owner'::public.staff_role)));

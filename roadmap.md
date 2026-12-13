@@ -1,0 +1,30 @@
+# Roadmap
+- [x] Maintenance switch and holding screen: owner-only persistent setting starts off; visitor/member screens, reopening, mobile layout and staff-login path checked with simulated status. Staff bypass simulated; live owner toggle not exercised. Owner handler and switch actions covered by tests.
+- [x] Add a gentle in-app sound for incoming private messages and chat requests only; live message produced the chime and instant unread refresh.
+- [x] Finish closed-app private-message alerts with unread-count badge payload tests and desktop alert controls; physical closed-app delivery still needs a real device check.
+- [x] Capture next authenticated connection separately from signup; 12 tests passed, signed-in capture and staff clickable display verified with simulated edge IP, ordinary member read/write denial verified. Real edge capture needs publishing.
+- [x] Member location switch after signup capture, with honest staff-access disclosure; mobile save/reload, staff profile access, private-row restrictions and refresh masking verified.
+- [x] Owner dashboard switch disables new location-hiding changes without revealing already-hidden locations; on/off, reload persistence and non-owner denial verified; temporary staff role removed.
+- [x] Move signup location before ID uploads; ordering test passed and signed-in contact → location → ID flow verified without identity uploads.
+- [x] Capture original signup IP and approximate location; verified real signup submission, owner profile display, and non-staff read/write denial using temporary test data. New-identity capture covered by handler tests; live edge IP capture requires publishing.
+- [x] Owner profile controls: restore, hold, suspend, ban, and personal identity/age approval without ID uploads; owner restoration verified through the UI, approval safeguards tested without approving a member.
+- [x] /location: IP estimate, GPS verify, browse other areas, display choice
+- [x] /profile: photo, username, 200-char bio, badges, age group from birth date (auto), here for, live room-name preview, show/hide in Members near you
+- [x] Landing page (hero, map, interest rooms, city/age picker, safety, pricing)
+- [x] Rooms with realtime: interest + auto city/age rooms, own-age posting rule, message rows, scam banner, icebreakers, voice bar, buddy list, chime toggle, report/block, mod tools (hide/mute/kick), server scam shield, block filtering
+- [x] /members: grid, filters, profile sheet, chat requests (scam-shielded note, 10/day for new accounts), block/report, Hide me
+- [x] /messages + /messages/:chatId: request inbox, realtime private chats, 3-day contact unlock, money held, off-site warning + Report scam
+- [ ] Email/push notification for new chat requests (needs email domain)
+- [ ] Stripe: /checkout, /billing, founding counter, trials, webhooks, disputes lock, 3-day charge reminder emails
+- [ ] Safety: /account-hold (re-verify + appeal), /account-locked (dispute withdrawn + support), banned-identity matching on sign-up/re-verify, location flags hiding members from local rooms
+- [ ] /admin/login (14+ char password, authenticator code, 5-try lock, 30-min idle timeout, sign-in log) and /admin dashboard (bell, voice clips, support, owner-only approvals with Unlock ID, disputes, flagged accounts)
+- [x] /support: topic chips, Safety note, ticket number + reply time, past tickets and replies
+- [ ] Support: email staff replies (needs email domain); admin Support messages section (with /admin)
+- [ ] Voice rooms (LiveKit): consent sheet, push-to-talk, mic queue, 2-min turns, REC label, mod cut, 3-day unlock, report with last 2 min audio — needs LiveKit keys
+- [ ] Notifications: member emails (chat requests with on/off setting, support replies, renewal/trial reminders, verification result, holds), moderator texts (Twilio), owner phone call for urgent flags — needs an email domain or provider, plus Twilio
+- [x] Payments: plans added, /checkout and /billing built (founding counter, trials, cancel/resume, switch at renewal, disputes lock)
+- [ ] Charge reminder emails 3 days before charges (waits on email setup in notifications task)
+- Voice rooms: hidden behind VOICE_ROOMS_ENABLED (src/lib/features.ts) until LiveKit keys arrive
+- [x] Travel/moving GPS: flag for staff review only, never suspend or hide account
+- [x] Voice notes (up to 60s) in chat rooms and private messages
+- [x] New walkthrough video showing login, chatting and paying

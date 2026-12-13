@@ -1,0 +1,10 @@
+CREATE TABLE public.dm_hidden_messages (member_id uuid NOT NULL, message_id uuid NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (member_id, message_id));
+GRANT SELECT ON public.dm_hidden_messages TO authenticated;
+GRANT ALL ON public.dm_hidden_messages TO service_role;
+ALTER TABLE public.dm_hidden_messages ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own hidden messages" ON public.dm_hidden_messages FOR SELECT TO authenticated USING (member_id = auth.uid());
+CREATE TABLE public.dm_cleared_chats (member_id uuid NOT NULL, chat_id uuid NOT NULL, cleared_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (member_id, chat_id));
+GRANT SELECT ON public.dm_cleared_chats TO authenticated;
+GRANT ALL ON public.dm_cleared_chats TO service_role;
+ALTER TABLE public.dm_cleared_chats ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own cleared chats" ON public.dm_cleared_chats FOR SELECT TO authenticated USING (member_id = auth.uid());

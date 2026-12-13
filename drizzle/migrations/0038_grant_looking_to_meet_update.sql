@@ -1,0 +1,1 @@
+GRANT UPDATE (looking_to_meet) ON public.members TO authenticated;
